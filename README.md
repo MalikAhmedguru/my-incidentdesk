@@ -12,6 +12,8 @@ incidentdesk seed && incidentdesk serve     # http://127.0.0.1:8000/docs
 pytest
 ```
 
+Check the installed version with `incidentdesk --version`.
+
 The rules the code follows are in `docs/`; how we work is in `CONTRIBUTING.md`.
 
 ## For learners

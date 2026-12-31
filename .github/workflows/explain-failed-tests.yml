@@ -9,6 +9,7 @@ permissions:
   contents: read
   actions: read
   copilot-requests: write
+  pull-requests: write
 
 jobs:
   explain:

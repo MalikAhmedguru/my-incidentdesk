@@ -7,9 +7,7 @@ on:
 
 permissions:
   contents: read
-  actions: read
   copilot-requests: write
-  pull-requests: write
 
 jobs:
   explain:
@@ -18,7 +16,8 @@ jobs:
       github.event.workflow_run.head_repository.full_name == github.repository
 
     runs-on: ubuntu-latest
-
+    permissions:
+      actions: read
     steps:
       - uses: actions/checkout@v7
         with:
@@ -37,7 +36,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           RUN_ID: ${{ github.event.workflow_run.id }}
-
+      - uses: actions/upload-artifact@v7
+        with:
+          name: explanation
+          path: explanation.md  
       - name: Post it on the pull request
         run: gh pr comment "$PR" --body-file explanation.md
         env:
